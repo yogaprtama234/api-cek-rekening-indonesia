@@ -1,0 +1,41 @@
+{
+  "name": "cekrekening-cloud",
+  "version": "1.0.0",
+  "description": "Official JavaScript / TypeScript SDK for CekRekening.cloud REST API — Cek Rekening Bank (126+ Bank), 13 E-Wallet, GetContact, Resi 37 Kurir, Tagihan PPOB & ID Game.",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "scripts": {
+    "test": "node -e \"const { CekRekeningClient } = require('./index.js'); if (typeof CekRekeningClient !== 'function') process.exit(1); console.log('SDK OK');\""
+  },
+  "keywords": [
+    "cek-rekening",
+    "cek-rekening-bank",
+    "cek-ewallet",
+    "cek-getcontact",
+    "cek-resi",
+    "validasi-rekening",
+    "dana",
+    "ovo",
+    "gopay",
+    "shopeepay",
+    "bca",
+    "bri",
+    "mandiri",
+    "bni",
+    "indonesia",
+    "cekrekening"
+  ],
+  "author": "CekRekening.cloud <support@cekrekening.cloud>",
+  "license": "MIT",
+  "homepage": "https://cekrekening.cloud/docs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yogaprtama234/api-cek-rekening-indonesia.git"
+  },
+  "bugs": {
+    "url": "https://cekrekening.cloud/docs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

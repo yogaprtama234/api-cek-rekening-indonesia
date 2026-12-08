@@ -1,73 +1,43 @@
-# Cek Rekening & E-Wallet API Indonesia (SDK & Contoh Integrasi)
+# cekrekening-cloud
 
-Kumpulan contoh integrasi resmi **REST API Cek Rekening Bank & E-Wallet Indonesia** menggunakan layanan **[CekRekening.cloud](https://cekrekening.cloud/)**.
+SDK resmi JavaScript / TypeScript untuk **[CekRekening.cloud](https://cekrekening.cloud/)** — Platform validasi rekening bank, e-wallet, GetContact, dan pelacakan resi Indonesia secara real-time.
 
 - **Website Utama:** https://cekrekening.cloud/
 - **Dokumentasi REST API:** https://cekrekening.cloud/docs
-- **Panduan Cek Rekening & E-Wallet:** https://cekrekening.cloud/panduan-cek-rekening
+- **Cek Rekening Bank (126+ Bank):** https://cekrekening.cloud/cek-rekening-bank
+- **Cek E-Wallet (13 Layanan):** https://cekrekening.cloud/cek-ewallet
+- **Cek GetContact Online:** https://cekrekening.cloud/cek-getcontact
+- **Cek Resi 37 Kurir:** https://cekrekening.cloud/cek-resi
 
-## Fitur Utama
-- **API Cek Rekening Bank (126+ Bank BI-Fast):** BCA, BRI, Mandiri, BNI, BSI, SeaBank, Bank Jago, CIMB Niaga, Permata, dll.
-- **API Cek E-Wallet:** DANA, OVO, GoPay, ShopeePay, LinkAja, i.Saku, Grab, Maxim, serta fitur Cek Semua E-Wallet.
-- **API Cek ID Game & Tagihan PPOB:** Mobile Legends, Free Fire, PUBG, PLN, BPJS, PDAM, Indihome, Cicilan.
+## Instalasi
 
-## Contoh Cepat (cURL)
-
-### 1. Cek Rekening Bank
 ```bash
-curl -X POST "https://cekrekening.cloud/api/check.php" \
-  -H "Content-Type: application/json" \
-  -H "X-API-KEY: API_KEY_ANDA" \
-  -d '{"type":"bank","bank":"CENAIDJA","account_number":"1234567890"}'
+npm install cekrekening-cloud
 ```
 
-### 2. Cek Akun E-Wallet (DANA / OVO / GoPay / ShopeePay)
-```bash
-curl -X POST "https://cekrekening.cloud/api/check.php" \
-  -H "Content-Type: application/json" \
-  -H "X-API-KEY: API_KEY_ANDA" \
-  -d '{"type":"ewallet","product":"dana","phone":"081234567890"}'
-```
+## Contoh Penggunaan
 
-### 3. Contoh Node.js (`fetch`)
 ```javascript
-const res = await fetch('https://cekrekening.cloud/api/check.php', {
-  method: 'POST',
-  headers: {
-    'Content-Type': 'application/json',
-    'X-API-KEY': 'API_KEY_ANDA'
-  },
-  body: JSON.stringify({
-    type: 'bank',
-    bank: 'CENAIDJA',
-    account_number: '1234567890'
-  })
-});
-const data = await res.json();
-console.log(data);
+const { CekRekeningClient } = require('cekrekening-cloud');
+
+const client = new CekRekeningClient('API_KEY_ANDA');
+
+// 1. Cek Rekening Bank (BCA, BRI, Mandiri, BNI, BSI, dll.)
+const bank = await client.checkBank('bca', '1234567890');
+
+// 2. Cek E-Wallet (DANA, OVO, GoPay, ShopeePay, LinkAja, dll.)
+const dana = await client.checkEwallet('dana', '081234567890');
+
+// 3. Cek Semua 13 E-Wallet sekaligus
+const allEw = await client.checkAllEwallet('081234567890');
+
+// 4. Cek GetContact (Nama, Tag, E-Wallet, Analisa)
+const gc = await client.checkGetcontact('081234567890');
+
+// 5. Lacak Resi (JNE, J&T, SiCepat, SPX, dll.)
+const resi = await client.checkResi('jne', 'JNE1234567890');
 ```
 
-### 4. Contoh PHP (`cURL`)
-```php
-<?php
-$ch = curl_init('https://cekrekening.cloud/api/check.php');
-curl_setopt_array($ch, [
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_POST => true,
-    CURLOPT_HTTPHEADER => [
-        'Content-Type: application/json',
-        'X-API-KEY: API_KEY_ANDA'
-    ],
-    CURLOPT_POSTFIELDS => json_encode([
-        'type' => 'ewallet',
-        'product' => 'ovo',
-        'phone' => '081234567890'
-    ])
-]);
-$response = json_decode(curl_exec($ch), true);
-curl_close($ch);
-print_r($response);
-```
+## Dokumentasi Lengkap
 
-Daftar lengkap kode bank & dokumentasi ada di [Dokumentasi REST API CekRekening.cloud](https://cekrekening.cloud/docs).
-
+Daftar kode bank, kode e-wallet, format response, dan rate limit tersedia di [Dokumentasi REST API CekRekening.cloud](https://cekrekening.cloud/docs).

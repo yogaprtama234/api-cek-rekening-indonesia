@@ -1,0 +1,35 @@
+{
+  "name": "cekrekening/sdk",
+  "description": "Official PHP SDK for CekRekening.cloud REST API — Cek Rekening Bank (126+ Bank), 13 E-Wallet, GetContact, Resi 37 Kurir, Tagihan PPOB & ID Game.",
+  "type": "library",
+  "license": "MIT",
+  "homepage": "https://cekrekening.cloud/docs",
+  "keywords": [
+    "cek-rekening",
+    "cek-ewallet",
+    "cek-getcontact",
+    "cek-resi",
+    "indonesia",
+    "bank",
+    "dana",
+    "ovo",
+    "gopay",
+    "cekrekening"
+  ],
+  "authors": [
+    {
+      "name": "CekRekening.cloud",
+      "homepage": "https://cekrekening.cloud/"
+    }
+  ],
+  "require": {
+    "php": ">=7.4",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "CekRekening\\\\": "src/"
+    }
+  }
+}
